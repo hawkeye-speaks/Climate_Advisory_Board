@@ -1,0 +1,45 @@
+# Climate Advisory Board Configuration
+# Copy this file to config.yaml and add your API keys
+
+# Models to query (all enabled models are queried in parallel)
+models:
+  - provider: anthropic
+    model: claude-sonnet-4-20250514
+    enabled: true
+    # api_key: sk-ant-...  # Or set ANTHROPIC_API_KEY env var
+  
+  - provider: openai
+    model: gpt-4o
+    enabled: true
+    # api_key: sk-...  # Or set OPENAI_API_KEY env var
+  
+  - provider: google
+    model: gemini-2.0-flash
+    enabled: true
+    # api_key: ...  # Or set GOOGLE_API_KEY env var
+  
+  - provider: deepseek
+    model: deepseek-chat
+    enabled: true
+    # api_key: sk-...  # Or set DEEPSEEK_API_KEY env var
+  
+  - provider: xai
+    model: grok-2
+    enabled: false  # Disabled by default
+    # api_key: xai-...  # Or set XAI_API_KEY env var
+
+# Synthesizer configuration (integrates responses from all models)
+synthesizer:
+  provider: anthropic
+  model: claude-sonnet-4-20250514
+  # api_key: sk-ant-...  # Or set ANTHROPIC_API_KEY env var
+
+# Response parameters
+parameters:
+  max_tokens: 4096
+  temperature: 0.7
+
+# Output options
+output:
+  show_individual_responses: false
+  include_metadata: true
